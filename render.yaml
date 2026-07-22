@@ -1,0 +1,20 @@
+# Configuración automática para desplegar LEXCOL en Render.com (plan gratuito).
+# Render lee este archivo solo y arma todo. Tú únicamente pegas tu clave de API.
+services:
+  - type: web
+    name: lexcol
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY      # ← la pegas tú en Render (es secreta)
+        sync: false
+      - key: LEXCOL_USUARIO
+        value: lexcol
+      - key: LEXCOL_CLAVE
+        value: Lexcol#2026
+      - key: LEXCOL_MODELO
+        value: claude-sonnet-4-5
+      - key: LEXCOL_SECRET          # Render genera un valor estable automáticamente
+        generateValue: true
